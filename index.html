@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Assistant de ventes Mobilis intelligent - Algérie">
+  <meta name="theme-color" content="#00843D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mobilis AI">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Mobilis AI - Conseiller de ventes intelligent</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300843D'/><text x='32' y='44' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='28' fill='white'>m</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --mob-green: #00843D;
+      --mob-green-light: #00A651;
+      --mob-green-dark: #005A32;
+      --mob-green-bright: #00C864;
+      --mob-accent: #FFD600;
+      --mob-surface: #E8F5E9;
+      --mob-surface-light: #F0FFF4;
+      --mob-border: rgba(0, 132, 61, 0.12);
+      --text-primary: #0A1A12;
+      --text-secondary: #5A6C5D;
+      --text-muted: #8A968C;
+      --white: #FFFFFF;
+      --error: #DC2626;
+      --error-bg: rgba(220, 38, 38, 0.1);
+      --bg-body: #F7F9F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #E8F5E9;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+      --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+      --glass-bg: rgba(255,255,255,0.75);
+      --glass-border: rgba(255,255,255,0.3);
+      --sidebar-bg: rgba(255,255,255,0.97);
+      --overlay-bg: rgba(10, 26, 18, 0.45);
+      --header-bg: rgba(255,255,255,0.88);
+      --splash-bg: linear-gradient(150deg, #002A16, #005A32, #00A651);
+      --transition-theme: 0.4s ease;
+    }
+
+    [data-theme="dark"] {
+      --mob-surface: #132A1C;
+      --mob-surface-light: #0D1F14;
+      --mob-border: rgba(0, 200, 100, 0.15);
+      --text-primary: #E8F5E9;
+      --text-secondary: #A5D6A7;
+      --text-muted: #66BB6A;
+      --white: #1A3A24;
+      --error: #EF5350;
+      --error-bg: rgba(239, 83, 80, 0.15);
+      --bg-body: #080F0B;
+      --bg-surface: #132A1C;
+      --bg-surface-alt: #1A3A24;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.2);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+      --shadow-xl: 0 16px 48px rgba(0,0,0,0.5);
+      --glass-bg: rgba(19, 42, 28, 0.88);
+      --glass-border: rgba(0, 200, 100, 0.1);
+      --sidebar-bg: rgba(13, 31, 20, 0.97);
+      --overlay-bg: rgba(0, 0, 0, 0.6);
+      --header-bg: rgba(13, 31, 20, 0.92);
+      --splash-bg: linear-gradient(150deg, #001A0E, #003A20, #006A3A);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'DM Sans', 'Cormorant Garamond', sans-serif;
+      background: var(--bg-body);
+      background-image:
+        radial-gradient(ellipse at 20% 15%, rgba(0,132,61,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 85%, rgba(0,90,50,0.04) 0%, transparent 50%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      direction: ltr;
+      text-align: left;
+      transition: background var(--transition-theme), color var(--transition-theme);
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%2300843D' fill-opacity='0.018'%3E%3Ccircle cx='30' cy='30' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+    [data-theme="dark"] body::before { opacity: 0.4; }
+
+    .container {
+      max-width: 1200px; margin: 0 auto; padding: 1rem;
+      min-height: 100vh; display: flex; flex-direction: column;
+      position: relative; z-index: 1;
+    }
+
+    /* ═══ SPLASH ═══ */
+    .splash-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--splash-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.8rem;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    .splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .splash-logo-container {
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      animation: splashIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes splashIn {
+      from { opacity: 0; transform: scale(0.7) translateY(24px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .splash-logo-icon {
+      width: 110px; height: 110px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 30px;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+      position: relative; overflow: hidden;
+    }
+    .splash-logo-icon::after {
+      content: ''; position: absolute; top: -60%; left: -60%;
+      width: 220%; height: 220%;
+      background: linear-gradient(45deg, transparent 42%, rgba(255,255,255,0.12) 50%, transparent 58%);
+      animation: logoShine 2.8s infinite;
+    }
+    @keyframes logoShine {
+      0% { transform: translateX(100%) rotate(45deg); }
+      100% { transform: translateX(-100%) rotate(45deg); }
+    }
+    .splash-logo-icon .sp-wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem; font-weight: 800;
+      color: white; text-transform: lowercase;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.2);
+      position: relative; z-index: 1;
+    }
+
+    .splash-texts { text-align: center; }
+    .splash-texts .sp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.02em;
+    }
+    .splash-texts .sp-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      margin-top: 0.25rem;
+    }
+
+    .splash-loader {
+      width: 220px; height: 3px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 4px; overflow: hidden;
+      animation: fadeIn 0.8s 0.3s ease forwards; opacity: 0;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .splash-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--mob-accent), #fff);
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+
+    .splash-status {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 500;
+      color: rgba(255,255,255,0.45);
+      animation: fadeIn 0.8s 0.5s ease forwards; opacity: 0;
+      min-height: 1.2rem;
+    }
+
+    .splash-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem; font-weight: 500;
+      color: rgba(255,255,255,0.25);
+      position: absolute; bottom: 2.5rem;
+      animation: fadeIn 1s 0.8s ease forwards; opacity: 0;
+    }
+
+    /* ═══ HEADER ═══ */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.55rem 0.9rem; margin-bottom: 0.75rem;
+      background: var(--header-bg);
+      border-radius: 0.9rem;
+      border: 1px solid var(--mob-border);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transition: background var(--transition-theme), border-color var(--transition-theme);
+    }
+
+    .logo-container { display: flex; align-items: center; gap: 0.75rem; }
+
+    .menu-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border: none;
+      background: rgba(0,132,61,0.05);
+      border-radius: 0.55rem; cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .menu-btn:hover { background: rgba(0,132,61,0.1); color: var(--mob-green); }
+    .menu-btn svg { width: 20px; height: 20px; }
+
+    .header-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 0px; }
+    .header-logo .logo-wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--mob-green);
+      letter-spacing: -0.04em; line-height: 1;
+      text-transform: lowercase;
+    }
+    .header-logo .logo-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.62rem; font-weight: 600;
+      color: var(--mob-green-dark); opacity: 0.7;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-divider { width: 1px; height: 32px; background: var(--mob-border); }
+
+    .header-info .app-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem; font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+    .header-info .app-subtitle {
+      font-size: 0.6rem; color: var(--text-secondary);
+      font-family: 'DM Sans', sans-serif; font-weight: 400;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 0.5rem; }
+
+    .indicators {
+      display: flex; align-items: center; gap: 0.55rem;
+      background: rgba(0,132,61,0.04);
+      padding: 0.3rem 0.65rem;
+      border-radius: 2rem;
+      border: 1px solid var(--mob-border);
+    }
+
+    .signal-indicator { display: flex; align-items: flex-end; gap: 1.5px; height: 14px; }
+    .signal-bar {
+      width: 3px; border-radius: 1px;
+      background: var(--text-muted);
+      transition: all 0.3s;
+    }
+    .signal-bar.active { background: var(--mob-green); }
+    .signal-bar:nth-child(1) { height: 4px; }
+    .signal-bar:nth-child(2) { height: 7px; }
+    .signal-bar:nth-child(3) { height: 10px; }
+    .signal-bar:nth-child(4) { height: 14px; }
+
+    .battery-indicator {
+      display: flex; align-items: center; gap: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem; font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .battery-icon {
+      width: 20px; height: 10px;
+      border: 1.5px solid var(--text-muted);
+      border-radius: 2px; position: relative;
+      display: flex; align-items: center; padding: 1px;
+    }
+    .battery-icon::after {
+      content: ''; position: absolute; right: -3px; top: 2px;
+      width: 2px; height: 5px;
+      background: var(--text-muted);
+      border-radius: 0 1px 1px 0;
+    }
+    .battery-fill {
+      height: 100%; border-radius: 1px;
+      background: var(--mob-green);
+      transition: width 0.5s ease;
+    }
+    .battery-indicator.low .battery-fill { background: var(--error); }
+    .battery-indicator.low { color: var(--error); }
+
+    .clock-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem; font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 40px; text-align: center;
+    }
+
+    .status-dot-container { display: flex; align-items: center; gap: 0.3rem; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--text-muted);
+      transition: all 0.3s;
+    }
+    .status-dot.active {
+      background: var(--mob-green);
+      box-shadow: 0 0 10px rgba(0,132,61,0.5);
+      animation: pulse 2s infinite;
+    }
+    .status-dot.error { background: var(--error); box-shadow: 0 0 10px rgba(220,38,38,0.4); }
+    @keyframes pulse {
+      0%,100% { opacity: 1; box-shadow: 0 0 10px rgba(0,132,61,0.5); }
+      50% { opacity: 0.6; box-shadow: 0 0 5px rgba(0,132,61,0.2); }
+    }
+
+    .theme-toggle {
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border: 1px solid var(--mob-border);
+      background: var(--bg-surface);
+      border-radius: 0.5rem; cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.3s; font-size: 1rem;
+    }
+    .theme-toggle:hover { background: var(--mob-surface); color: var(--mob-accent); border-color: var(--mob-accent); }
+
+    .install-btn {
+      display: none; align-items: center; gap: 0.3rem;
+      background: linear-gradient(135deg, var(--mob-green), var(--mob-green-light));
+      color: white; border: none; border-radius: 2rem;
+      padding: 0.4rem 0.9rem; font-size: 0.68rem; font-weight: 600;
+      cursor: pointer; transition: all 0.3s;
+      box-shadow: 0 4px 14px rgba(0,132,61,0.3);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .install-btn.visible { display: flex; }
+    .install-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,132,61,0.4); }
+    .install-btn svg { width: 14px; height: 14px; }
+
+    .status-label {
+      font-size: 0.58rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+    }
+
+    /* ═══ SIDEBAR ═══ */
+    .sidebar-overlay {
+      position: fixed; inset: 0; z-index: 1500;
+      background: var(--overlay-bg);
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .sidebar-overlay.open { opacity: 1; visibility: visible; }
+
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: 300px; max-width: 85vw; z-index: 1600;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-right: 1px solid var(--mob-border);
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 1rem;
+      border-bottom: 1px solid var(--mob-border);
+    }
+    .sidebar-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--mob-green);
+    }
+    .sidebar-close {
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border: none;
+      background: rgba(0,132,61,0.06);
+      border-radius: 0.5rem; cursor: pointer;
+      color: var(--text-secondary); font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+    .sidebar-close:hover { background: var(--error-bg); color: var(--error); }
+
+    .sidebar-section {
+      padding: 1rem;
+      border-bottom: 1px solid var(--mob-border);
+    }
+    .sidebar-section:last-child { border-bottom: none; }
+    .sidebar-section h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.7rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    .setting-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.55rem 0;
+    }
+    .setting-label {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.82rem; color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+    }
+    .setting-label .setting-icon { font-size: 1.05rem; }
+
+    .toggle-switch {
+      width: 42px; height: 24px;
+      background: var(--text-muted);
+      border-radius: 12px; cursor: pointer;
+      position: relative; transition: background 0.3s;
+      border: none; padding: 0;
+    }
+    .toggle-switch.active { background: var(--mob-green); }
+    .toggle-switch::after {
+      content: ''; position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      background: white; border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle-switch.active::after { transform: translateX(18px); }
+
+    .sidebar-history-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      background: rgba(0,132,61,0.04);
+      border: 1px solid var(--mob-border);
+      border-radius: 0.5rem;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sidebar-history-item:hover {
+      background: rgba(0,132,61,0.08);
+      border-color: var(--mob-green-light);
+    }
+    .sidebar-history-item .hi-icon { font-size: 1rem; }
+    .sidebar-history-item .hi-text {
+      flex: 1; font-size: 0.78rem;
+      color: var(--text-primary); font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sidebar-history-item .hi-date {
+      font-size: 0.6rem; color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .sidebar-empty {
+      color: var(--text-muted); font-size: 0.78rem;
+      text-align: center; padding: 1rem;
+      font-style: italic;
+    }
+
+    .sidebar-info {
+      display: flex; flex-direction: column; gap: 0.3rem;
+      font-size: 0.75rem; color: var(--text-secondary);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .sidebar-info a {
+      color: var(--mob-green); text-decoration: none; font-weight: 600;
+    }
+    .sidebar-info a:hover { text-decoration: underline; }
+    .sidebar-version {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem; color: var(--text-muted);
+      text-align: center; padding: 0.8rem;
+    }
+
+    /* ═══ SESSION BAR ═══ */
+    .session-bar {
+      display: none; align-items: center; justify-content: center; gap: 0.8rem;
+      padding: 0.4rem 0.8rem;
+      background: rgba(0,132,61,0.05);
+      border: 1px solid var(--mob-border);
+      border-radius: 0.55rem;
+      margin-bottom: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--text-secondary);
+    }
+    .session-bar.visible { display: flex; }
+    .session-bar .sb-label {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600; font-size: 0.72rem;
+      color: var(--mob-green);
+    }
+    .sb-quality { display: flex; align-items: center; gap: 0.3rem; }
+    .quality-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--mob-green);
+      animation: qPulse 1.5s infinite;
+    }
+    .quality-dot:nth-child(2) { animation-delay: 0.3s; }
+    .quality-dot:nth-child(3) { animation-delay: 0.6s; }
+    @keyframes qPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+    /* ═══ TOOLS ═══ */
+    .tools-display {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 0.75rem; min-height: 1.5rem;
+    }
+    .tool-card {
+      background: rgba(0,132,61,0.06);
+      border: 1px solid var(--mob-border);
+      padding: 0.3rem 0.6rem; border-radius: 2rem;
+      display: flex; align-items: center; gap: 0.3rem;
+      font-size: 0.72rem;
+      backdrop-filter: blur(10px);
+      animation: toolIn 0.3s ease;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .tool-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    @keyframes toolIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .tool-card.plan { border-color: var(--mob-green-light); background: rgba(0,166,81,0.08); }
+    .tool-card.device { background: rgba(0,90,50,0.06); border-color: var(--mob-green-dark); }
+    .tool-card.offer { background: rgba(255,214,0,0.12); border-color: var(--mob-accent); }
+    .tool-close {
+      cursor: pointer; color: var(--text-muted);
+      transition: color 0.2s; font-size: 0.85rem; line-height: 1;
+      background: none; border: none; padding: 0;
+    }
+    .tool-close:hover { color: var(--error); }
+
+    /* ═══ MAIN ═══ */
+    main { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+    @media (min-width: 768px) { main { flex-direction: row; } }
+
+    /* ═══ AGENT SECTION ═══ */
+    .agent-section {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      gap: 1.2rem; padding: 1.5rem 1rem;
+    }
+    .agent-hero {
+      position: relative; width: 100%; max-width: 420px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1.5rem;
+    }
+
+    .logo-ring {
+      position: relative; width: 220px; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-ring-outer {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 3px solid rgba(0,132,61,0.08);
+      animation: ringRotate 12s linear infinite;
+    }
+    .logo-ring-outer::before {
+      content: ''; position: absolute; top: -4px; left: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--mob-green-light);
+      box-shadow: 0 0 12px rgba(0,166,81,0.5);
+    }
+    @keyframes ringRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .logo-ring-inner {
+      position: absolute; inset: 14px; border-radius: 50%;
+      border: 2px dashed rgba(0,132,61,0.05);
+      animation: ringRotate 8s linear infinite reverse;
+    }
+
+    .logo-center {
+      width: 180px; height: 180px;
+      background: linear-gradient(150deg, var(--mob-green), var(--mob-green-light));
+      border-radius: 42px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      box-shadow:
+        0 8px 32px rgba(0,132,61,0.3),
+        0 2px 8px rgba(0,132,61,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+      position: relative; overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 4px;
+    }
+    .logo-center.active {
+      border-radius: 50%;
+      box-shadow:
+        0 8px 40px rgba(0,132,61,0.4),
+        0 0 60px rgba(0,166,81,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+    .logo-center.speaking { animation: speakPulse 1.5s ease-in-out infinite; }
+    .logo-center.listening { animation: listenGlow 2s ease-in-out infinite; }
+    @keyframes speakPulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes listenGlow {
+      0%,100% { box-shadow: 0 8px 40px rgba(0,132,61,0.3), 0 0 40px rgba(0,200,100,0.15); }
+      50% { box-shadow: 0 8px 40px rgba(0,132,61,0.4), 0 0 60px rgba(0,200,100,0.25); }
+    }
+    .logo-center::after {
+      content: ''; position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+      animation: logoShineInner 4s infinite;
+    }
+    @keyframes logoShineInner {
+      0% { transform: translateX(100%) rotate(45deg); }
+      100% { transform: translateX(-100%) rotate(45deg); }
+    }
+
+    .logo-center .center-logo-wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: white; letter-spacing: -0.04em; line-height: 1;
+      text-transform: lowercase;
+      position: relative; z-index: 1;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .logo-center .center-logo-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.6rem; font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.03em; line-height: 1.2;
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 120px;
+    }
+
+    .sound-waves {
+      position: absolute; inset: -20px;
+      pointer-events: none; opacity: 0; transition: opacity 0.4s;
+    }
+    .sound-waves.active { opacity: 1; }
+    .sound-wave {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(0,132,61,0.15);
+      animation: waveExpand 2s ease-out infinite;
+    }
+    .sound-wave:nth-child(2) { animation-delay: 0.4s; }
+    .sound-wave:nth-child(3) { animation-delay: 0.8s; }
+    @keyframes waveExpand {
+      0% { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .agent-greeting { text-align: center; max-width: 380px; }
+    .agent-greeting h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--mob-green); margin-bottom: 0.5rem; line-height: 1.4;
+    }
+    .agent-greeting p {
+      font-size: 0.88rem; color: var(--text-secondary);
+      line-height: 1.7; font-family: 'DM Sans', sans-serif; font-weight: 400;
+    }
+    .agent-greeting .tagline-hero {
+      display: inline-block; margin-top: 0.6rem;
+      padding: 0.3rem 0.8rem;
+      background: rgba(0,132,61,0.05);
+      border: 1px solid var(--mob-border);
+      border-radius: 1rem;
+      font-size: 0.72rem; color: var(--mob-green);
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+    }
+
+    .agent-capabilities {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem; width: 100%; max-width: 380px;
+    }
+    .capability-chip {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--bg-surface); border: 1px solid var(--mob-border);
+      border-radius: 0.65rem; padding: 0.55rem 0.7rem;
+      font-size: 0.72rem; color: var(--text-secondary);
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      transition: all 0.25s;
+      box-shadow: var(--shadow-sm);
+    }
+    .capability-chip:hover {
+      border-color: var(--mob-green-light);
+      background: var(--mob-surface);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .capability-chip .cap-icon { font-size: 1rem; flex-shrink: 0; }
+
+    .control-area {
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      width: 100%; max-width: 380px;
+    }
+    .control-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.85rem 2.5rem; border: none; border-radius: 3rem;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative; overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+    }
+    .control-btn::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .control-btn:hover::before { left: 100%; }
+    .control-btn:active { transform: scale(0.97); }
+    .control-btn.start {
+      background: linear-gradient(135deg, var(--mob-green), var(--mob-green-light));
+      color: white; box-shadow: 0 6px 28px rgba(0,132,61,0.35);
+    }
+    .control-btn.start:hover { box-shadow: 0 10px 36px rgba(0,132,61,0.45); transform: translateY(-2px); }
+    .control-btn.stop {
+      background: linear-gradient(135deg, #B91C1C, #DC2626);
+      color: white; box-shadow: 0 6px 28px rgba(185,28,28,0.35);
+    }
+    .control-btn.stop:hover { box-shadow: 0 10px 36px rgba(185,28,28,0.45); transform: translateY(-2px); }
+    .control-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+    .control-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .status-message {
+      min-height: 1.4rem; text-align: center;
+      font-weight: 600; font-size: 0.82rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: color 0.3s;
+    }
+    .status-message.listening { color: var(--mob-green); }
+    .status-message.speaking { color: var(--mob-green-dark); }
+    .status-message.connecting { color: var(--mob-green-light); }
+    .status-message.error { color: var(--error); }
+
+    /* ═══ RIGHT PANEL ═══ */
+    .right-panel {
+      width: 100%; max-height: 350px;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    @media (min-width: 768px) { .right-panel { width: 400px; max-height: none; } }
+
+    .transcription-container {
+      background: var(--bg-surface); border-radius: 0.85rem;
+      border: 1px solid var(--mob-border);
+      padding: 1rem; flex: 1; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      box-shadow: var(--shadow-md);
+      transition: background var(--transition-theme);
+    }
+    .transcription-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--mob-border);
+    }
+    .transcription-header h3 {
+      color: var(--mob-green); font-size: 0.88rem; margin: 0;
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+    }
+    .transcription-actions { display: flex; gap: 0.3rem; }
+
+    .action-btn {
+      background: rgba(0,132,61,0.04); border: 1px solid var(--mob-border);
+      color: var(--text-secondary); border-radius: 0.4rem; padding: 0.3rem 0.55rem;
+      font-size: 0.68rem; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; gap: 0.25rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+    }
+    .action-btn:hover { background: rgba(0,132,61,0.1); color: var(--mob-green); border-color: var(--mob-green); }
+    .action-btn.delete:hover { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+    .action-btn svg { width: 13px; height: 13px; }
+
+    .transcription-messages {
+      flex: 1; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .transcription-empty {
+      color: var(--text-muted); text-align: center; padding: 1.5rem;
+      font-style: italic; font-size: 0.82rem;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .transcription-entry { display: flex; flex-direction: column; animation: msgIn 0.3s ease; }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .transcription-entry.user { align-items: flex-start; }
+    .transcription-entry.agent { align-items: flex-end; }
+    .transcription-label {
+      font-size: 0.58rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-muted);
+      margin-bottom: 0.15rem; padding: 0 0.4rem;
+      font-weight: 700; font-family: 'DM Sans', sans-serif;
+    }
+    .transcription-bubble {
+      max-width: 88%; padding: 0.6rem 0.85rem; border-radius: 0.85rem;
+      font-size: 0.82rem; line-height: 1.6;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .transcription-entry.user .transcription-bubble {
+      background: linear-gradient(135deg, var(--mob-green), var(--mob-green-light));
+      color: white; border-top-left-radius: 0.2rem;
+      box-shadow: 0 2px 8px rgba(0,132,61,0.2);
+    }
+    .transcription-entry.agent .transcription-bubble {
+      background: linear-gradient(135deg, var(--mob-surface), var(--bg-surface-alt));
+      color: var(--text-primary); border: 1px solid var(--mob-border);
+      border-top-right-radius: 0.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .agent-info {
+      background: var(--mob-surface); border: 1px solid var(--mob-border);
+      border-radius: 0.6rem; padding: 0.85rem;
+      transition: background var(--transition-theme);
+    }
+    .agent-info h3 {
+      color: var(--mob-green); margin-bottom: 0.5rem; font-size: 0.88rem;
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+    }
+    .agent-info ul {
+      margin-left: 1rem; margin-top: 0.3rem;
+      color: var(--text-secondary); font-size: 0.78rem; line-height: 1.8;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .plans-section {
+      background: var(--bg-surface); border-radius: 0.85rem;
+      border: 1px solid var(--mob-border); padding: 0.8rem;
+      box-shadow: var(--shadow-md);
+      transition: background var(--transition-theme);
+    }
+    .plans-section h3 {
+      color: var(--mob-green); font-size: 0.88rem; margin-bottom: 0.5rem;
+      font-family: 'Cormorant Garamond', serif; display: flex; align-items: center; gap: 0.3rem;
+      font-weight: 700;
+    }
+    .plan-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .plan-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--mob-surface-light); border: 1px solid var(--mob-border);
+      border-radius: 0.5rem; padding: 0.45rem 0.65rem; font-size: 0.78rem;
+      transition: all 0.2s; flex-wrap: wrap; gap: 0.3rem;
+    }
+    .plan-item:hover { border-color: var(--mob-green-light); box-shadow: var(--shadow-sm); }
+    .plan-item .plan-name { color: var(--text-primary); font-weight: 600; flex: 1; font-family: 'DM Sans', sans-serif; }
+    .plan-item .plan-price { font-family: 'Montserrat', sans-serif; color: var(--mob-green); font-weight: 700; font-size: 0.88rem; min-width: 80px; text-align: center; }
+    .plan-item .plan-actions { display: flex; gap: 0.2rem; }
+    .plan-btn { background: none; border: 1px solid var(--mob-border); color: var(--mob-green); border-radius: 0.3rem; padding: 0.2rem 0.45rem; cursor: pointer; font-size: 0.62rem; transition: all 0.2s; font-family: 'DM Sans', sans-serif; font-weight: 700; }
+    .plan-btn:hover { background: rgba(0,132,61,0.08); }
+    .plan-item.recommended { background: rgba(0,166,81,0.08); border-color: rgba(0,166,81,0.25); }
+    .plan-item.recommended .plan-price { color: var(--mob-green-light); }
+    .no-plans { color: var(--text-muted); font-size: 0.78rem; text-align: center; padding: 0.5rem; font-style: italic; font-family: 'DM Sans', sans-serif; }
+
+    .device-display { background: var(--bg-surface); border-radius: 0.85rem; border: 1px solid var(--mob-border); padding: 0.8rem; box-shadow: var(--shadow-md); display: none; transition: background var(--transition-theme); }
+    .device-display.visible { display: block; }
+    .device-display h3 { color: var(--mob-green); font-size: 0.9rem; margin-bottom: 0.6rem; font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .device-specs { margin-bottom: 0.6rem; }
+    .device-specs h4 { font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 0.35rem; text-transform: uppercase; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: 0.05em; }
+    .device-specs ul { margin-left: 1.2rem; font-size: 0.78rem; color: var(--text-primary); line-height: 1.7; font-family: 'DM Sans', sans-serif; }
+    .device-pricing h4 { font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 0.35rem; text-transform: uppercase; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: 0.05em; }
+    .device-meta { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .device-tag { background: rgba(0,132,61,0.06); border: 1px solid var(--mob-border); border-radius: 1rem; padding: 0.18rem 0.55rem; font-size: 0.68rem; color: var(--mob-green); font-family: 'DM Sans', sans-serif; font-weight: 600; }
+
+    .comparison-bar { background: var(--bg-surface); border-radius: 0.85rem; border: 1px solid var(--mob-border); padding: 0.8rem; box-shadow: var(--shadow-md); display: none; transition: background var(--transition-theme); }
+    .comparison-bar.visible { display: block; }
+    .comparison-bar h3 { color: var(--mob-green-dark); font-size: 0.88rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .comparison-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; }
+    .comparison-item { text-align: center; padding: 0.45rem; background: rgba(0,132,61,0.04); border-radius: 0.4rem; border: 1px solid var(--mob-border); }
+    .comparison-item .value { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.88rem; color: var(--mob-green); }
+    .comparison-item .label { font-size: 0.62rem; color: var(--text-secondary); font-family: 'DM Sans', sans-serif; font-weight: 600; }
+
+    /* ═══ TOAST ═══ */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--glass-bg);
+      border: 1px solid var(--mob-green);
+      color: var(--text-primary);
+      padding: 0.6rem 1.2rem; border-radius: 2rem;
+      font-size: 0.82rem; z-index: 2000;
+      backdrop-filter: blur(16px);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 0.4rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { border-color: var(--error); }
+
+    /* ═══ API DIALOG ═══ */
+    .api-key-prompt {
+      position: fixed; inset: 0;
+      background: var(--overlay-bg);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000; padding: 1rem;
+      backdrop-filter: blur(8px);
+    }
+    .api-key-dialog {
+      background: var(--bg-surface);
+      border: 1px solid var(--mob-green);
+      border-radius: 1rem; padding: 1.5rem;
+      max-width: 420px; width: 100%;
+      box-shadow: var(--shadow-xl);
+    }
+    .api-key-dialog h2 { margin-bottom: 0.6rem; color: var(--mob-green); font-size: 1.25rem; font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .api-key-dialog p { margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.6; font-family: 'DM Sans', sans-serif; }
+    .api-key-dialog input {
+      width: 100%; padding: 0.7rem 0.9rem;
+      background: var(--mob-surface-light);
+      border: 1px solid var(--mob-border);
+      border-radius: 0.5rem; color: var(--text-primary);
+      font-size: 0.82rem; margin-bottom: 0.8rem;
+      outline: none; transition: border-color 0.2s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .api-key-dialog input:focus { border-color: var(--mob-green); box-shadow: 0 0 10px rgba(0,132,61,0.15); }
+    .api-key-dialog .dialog-btn {
+      width: 100%; padding: 0.7rem; border: none; border-radius: 0.5rem;
+      background: linear-gradient(135deg, var(--mob-green), var(--mob-green-light));
+      color: white; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .api-key-dialog .dialog-btn:hover { box-shadow: 0 4px 16px rgba(0,132,61,0.3); transform: translateY(-1px); }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      text-align: center; padding: 1rem 0 0.5rem;
+      border-top: 1px solid var(--mob-border);
+      margin-top: 0.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .footer-logo-complete { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .footer-logo-complete .fl-wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem; font-weight: 800;
+      color: var(--mob-green); opacity: 0.5;
+      letter-spacing: -0.03em; line-height: 1;
+      text-transform: lowercase;
+    }
+    .footer-logo-complete .fl-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.52rem; font-weight: 600;
+      color: var(--mob-green-dark); opacity: 0.35;
+    }
+    .footer-info {
+      font-size: 0.58rem; color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif; font-weight: 400;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,132,61,0.15); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,132,61,0.3); }
+
+    @media (max-width: 767px) {
+      .agent-section { padding: 1rem 0.5rem; }
+      .logo-ring { width: 180px; height: 180px; }
+      .logo-center { width: 150px; height: 150px; border-radius: 36px; }
+      .logo-center .center-logo-wordmark { font-size: 1.8rem; }
+      .logo-center .center-logo-tagline { font-size: 0.52rem; }
+      .agent-greeting h2 { font-size: 1.25rem; }
+      .agent-capabilities { grid-template-columns: 1fr; }
+      .header-logo .logo-wordmark { font-size: 1.3rem; }
+      header { flex-wrap: wrap; gap: 0.4rem; }
+      .indicators { order: 3; width: 100%; justify-content: center; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .session-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ SPLASH ═══ -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo-container">
+      <div class="splash-logo-icon">
+        <span class="sp-wordmark">mobilis</span>
+      </div>
+      <div class="splash-texts">
+        <div class="sp-title">Conseiller de Ventes Intelligent</div>
+        <div class="sp-subtitle">Powered by Gemini AI</div>
+      </div>
+    </div>
+    <div class="splash-loader"><div class="splash-bar" id="splashBar"></div></div>
+    <div class="splash-status" id="splashStatus"></div>
+    <div class="splash-tagline">🇩🇿 Ensemble, construisons le futur</div>
+  </div>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>Menu</h3>
+      <button class="sidebar-close" id="sidebarClose">&times;</button>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>Historique des conversations</h4>
+      <div id="historyList"><div class="sidebar-empty">Aucune conversation enregistree</div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>Parametres</h4>
+      <div class="setting-item">
+        <div class="setting-label"><span class="setting-icon">🌙</span> Mode sombre</div>
+        <button class="toggle-switch" id="darkModeToggle"></button>
+      </div>
+      <div class="setting-item">
+        <div class="setting-label"><span class="setting-icon">🔊</span> Sons</div>
+        <button class="toggle-switch active" id="soundToggle"></button>
+      </div>
+      <div class="setting-item">
+        <div class="setting-label"><span class="setting-icon">🔑</span> Cle API</div>
+        <button class="action-btn" onclick="changeApiKey()" style="font-size:0.7rem;">Changer</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>A propos</h4>
+      <div class="sidebar-info">
+        <span>Conseiller de ventes Mobilis intelligent</span>
+        <span>Propulse par Gemini AI</span>
+        <span>Service client : <a href="tel:1234">1234</a></span>
+        <span><a href="https://mobilis.dz" target="_blank">mobilis.dz</a></span>
+      </div>
+    </div>
+
+    <div class="sidebar-version">Mobilis AI v2.0 &bull; Made with care</div>
+  </div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="header-logo">
+          <span class="logo-wordmark">mobilis</span>
+          <span class="logo-subtitle">Ensemble, construisons le futur</span>
+        </div>
+        <div class="logo-divider"></div>
+        <div class="header-info">
+          <div class="app-title">Conseiller de Ventes IA</div>
+          <div class="app-subtitle">Mobilis AI Sales Consultant</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="indicators">
+          <div class="signal-indicator" id="signalIndicator">
+            <div class="signal-bar active"></div>
+            <div class="signal-bar active"></div>
+            <div class="signal-bar active"></div>
+            <div class="signal-bar active"></div>
+          </div>
+          <div class="battery-indicator" id="batteryIndicator">
+            <div class="battery-icon"><div class="battery-fill" id="batteryFill" style="width:87%"></div></div>
+            <span id="batteryText">87%</span>
+          </div>
+          <div class="status-dot-container">
+            <div class="status-dot" id="statusDot"></div>
+            <span class="status-label" id="statusLabel">Pret</span>
+          </div>
+          <div class="clock-display" id="clockDisplay">00:00</div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Theme">🌙</button>
+        <button class="install-btn" id="installBtn">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Installer
+        </button>
+      </div>
+    </header>
+
+    <div class="session-bar" id="sessionBar">
+      <span class="sb-label">Session active</span>
+      <span id="sessionTimer">00:00</span>
+      <div class="sb-quality">
+        <div class="quality-dot"></div>
+        <div class="quality-dot"></div>
+        <div class="quality-dot"></div>
+      </div>
+      <span style="font-size:0.65rem;color:var(--text-muted);">Excellent</span>
+    </div>
+
+    <div class="tools-display" id="toolsDisplay"></div>
+
+    <main>
+      <div class="agent-section">
+        <div class="agent-hero">
+          <div class="logo-ring">
+            <div class="logo-ring-outer"></div>
+            <div class="logo-ring-inner"></div>
+            <div class="sound-waves" id="soundWaves">
+              <div class="sound-wave"></div>
+              <div class="sound-wave"></div>
+              <div class="sound-wave"></div>
+            </div>
+            <div class="logo-center" id="logoCenter">
+              <span class="center-logo-wordmark">mobilis</span>
+              <span class="center-logo-tagline">Ensemble, construisons le futur</span>
+            </div>
+          </div>
+
+          <div class="agent-greeting" id="agentGreeting">
+            <h2>Bienvenue chez Mobilis !</h2>
+            <p>Je suis votre conseiller de ventes intelligent. Appuyez sur le bouton pour commencer notre conversation et trouver la meilleure offre pour vous.</p>
+            <span class="tagline-hero">🇩🇿 Ensemble, construisons le futur</span>
+          </div>
+
+          <div class="agent-capabilities" id="agentCapabilities">
+            <div class="capability-chip"><span class="cap-icon">🆕</span> Revolution MU</div>
+            <div class="capability-chip"><span class="cap-icon">🌐</span> MobiNet Plus</div>
+            <div class="capability-chip"><span class="cap-icon">🚀</span> Boost 30Go</div>
+            <div class="capability-chip"><span class="cap-icon">🌍</span> Pass Roaming</div>
+            <div class="capability-chip"><span class="cap-icon">🔄</span> MNP Portabilite</div>
+            <div class="capability-chip"><span class="cap-icon">🏢</span> Solutions Pro</div>
+          </div>
+        </div>
+
+        <div class="control-area">
+          <button id="controlBtn" class="control-btn start">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+            </svg>
+            <span id="btnText">Demarrer la conversation</span>
+          </button>
+          <div class="status-message" id="statusMessage"></div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="transcription-container" id="transcriptionContainer">
+          <div class="transcription-header">
+            <h3>Conversation Mobilis</h3>
+            <div class="transcription-actions">
+              <button class="action-btn" onclick="copyAllConversation()">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Copier
+              </button>
+              <button class="action-btn delete" onclick="deleteAllConversation()">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                Effacer
+              </button>
+            </div>
+          </div>
+          <div class="transcription-messages" id="transcriptionMessages">
+            <div class="transcription-empty">La conversation apparaitra ici...</div>
+            <div class="agent-info">
+              <h3>Votre conseiller Mobilis peut vous aider pour :</h3>
+              <ul>
+                <li>Forfaits <b>Revolution</b> : Prepaid / Postpaid / Control (systeme Unite MU)</li>
+                <li><b>Pack MobiNet Plus</b> : Internet fixe 4G + modem WiFi (60Go/1500 DA)</li>
+                <li>Boost 30Go : 30 Go supplementaires pour 500 DA seulement !</li>
+                <li>Pass Roaming : Hajj, Tunisie, France, Europe, Qatar, Turquie, Amerique</li>
+                <li>Comparaison d'appareils et smartphones</li>
+                <li>Portabilite MNP : transferez votre numero chez Mobilis</li>
+                <li>Solutions de communication pour particuliers et entreprises</li>
+                <li>Couverture 4G+ leader en Algerie (Ookla) + 5G experimental</li>
+                <li>MobiliS@fe : controle parental Internet</li>
+                <li>Recharge : Cridilis, Sellekni, BaridiMob, E-rselli</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="plans-section" id="plansSection">
+          <h3>Forfaits suggeres</h3>
+          <div class="plan-list" id="planList">
+            <div class="no-plans">Les forfaits suggeres apparaitront ici</div>
+          </div>
+        </div>
+
+        <div class="device-display" id="deviceDisplay">
+          <h3 id="deviceTitle">Appareil</h3>
+          <div class="device-specs" id="deviceSpecs"></div>
+          <div class="device-pricing" id="devicePricing"></div>
+          <div class="device-meta" id="deviceMeta"></div>
+        </div>
+
+        <div class="comparison-bar" id="comparisonBar">
+          <h3>Comparaison des forfaits</h3>
+          <div class="comparison-grid" id="comparisonGrid"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-logo-complete">
+        <span class="fl-wordmark">mobilis</span>
+        <span class="fl-tagline">Ensemble, construisons le futur</span>
+      </div>
+      <div class="footer-info">🇩🇿 Service client : 1234 &bull; mobilis.dz</div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="api-key-prompt" id="apiKeyPrompt" style="display:none">
+    <div class="api-key-dialog">
+      <h2>Cle API requise</h2>
+      <p>Entrez votre cle Gemini API pour activer le conseiller Mobilis. Obtenez-la sur <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--mob-green);font-weight:700">Google AI Studio</a>.</p>
+      <input type="password" id="apiKeyInput" placeholder="Entrez votre cle API ici...">
+      <button onclick="saveApiKey()" class="dialog-btn">Sauvegarder et demarrer</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { GoogleGenAI } from 'https://esm.sh/@google/genai@^1.34.0';
+
+    /* ═══ SPLASH ═══ */
+    const splashEl = document.getElementById('splashScreen');
+    const splashBar = document.getElementById('splashBar');
+    const splashStatus = document.getElementById('splashStatus');
+    const splashSteps = [
+      { pct: 15, text: 'Chargement de l\'interface...' },
+      { pct: 35, text: 'Chargement des donnees...' },
+      { pct: 55, text: 'Initialisation du systeme...' },
+      { pct: 75, text: 'Verification de la connexion...' },
+      { pct: 90, text: 'Preparation du conseiller...' },
+      { pct: 100, text: 'Pret !' },
+    ];
+    let splashIdx = 0;
+    function runSplash() {
+      if (splashIdx >= splashSteps.length) { setTimeout(() => splashEl.classList.add('hidden'), 400); return; }
+      const s = splashSteps[splashIdx];
+      splashBar.style.width = s.pct + '%';
+      splashStatus.textContent = s.text;
+      splashIdx++;
+      setTimeout(runSplash, 320 + Math.random() * 180);
+    }
+    runSplash();
+
+    /* ═══ SOUNDS ═══ */
+    let soundEnabled = localStorage.getItem('mobilis_sound') !== 'off';
+    let sfxCtx = null;
+    function getSfxCtx() { if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)(); return sfxCtx; }
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getSfxCtx(); if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        const t = ctx.currentTime;
+        switch(type) {
+          case 'click': osc.type='sine'; osc.frequency.value=800; gain.gain.setValueAtTime(0.07,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.08); osc.start(t); osc.stop(t+0.08); break;
+          case 'connect': osc.type='sine'; osc.frequency.setValueAtTime(400,t); osc.frequency.linearRampToValueAtTime(900,t+0.25); gain.gain.setValueAtTime(0.07,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.35); osc.start(t); osc.stop(t+0.35); break;
+          case 'disconnect': osc.type='sine'; osc.frequency.setValueAtTime(900,t); osc.frequency.linearRampToValueAtTime(300,t+0.3); gain.gain.setValueAtTime(0.07,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.35); osc.start(t); osc.stop(t+0.35); break;
+          case 'message': osc.type='sine'; osc.frequency.setValueAtTime(600,t); osc.frequency.setValueAtTime(800,t+0.08); gain.gain.setValueAtTime(0.05,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.18); osc.start(t); osc.stop(t+0.18); break;
+          case 'error': osc.type='sawtooth'; osc.frequency.value=200; gain.gain.setValueAtTime(0.05,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.3); osc.start(t); osc.stop(t+0.3); break;
+          case 'notification': osc.type='sine'; osc.frequency.setValueAtTime(700,t); osc.frequency.setValueAtTime(900,t+0.1); osc.frequency.setValueAtTime(700,t+0.2); gain.gain.setValueAtTime(0.05,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.3); osc.start(t); osc.stop(t+0.3); break;
+        }
+      } catch(e) {}
+    }
+
+    /* ═══ DARK MODE ═══ */
+    const themeToggle = document.getElementById('themeToggle');
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    let darkMode = localStorage.getItem('mobilis_dark') === 'on';
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+      themeToggle.textContent = darkMode ? '☀️' : '🌙';
+      darkModeToggle.classList.toggle('active', darkMode);
+      document.querySelector('meta[name="theme-color"]').content = darkMode ? '#080F0B' : '#00843D';
+    }
+    applyTheme();
+    function toggleDark() { darkMode = !darkMode; localStorage.setItem('mobilis_dark', darkMode?'on':'off'); applyTheme(); playSound('click'); }
+    themeToggle.addEventListener('click', toggleDark);
+    darkModeToggle.addEventListener('click', toggleDark);
+
+    /* ═══ CLOCK & INDICATORS ═══ */
+    const clockDisplay = document.getElementById('clockDisplay');
+    const batteryText = document.getElementById('batteryText');
+    const batteryFill = document.getElementById('batteryFill');
+    const batteryIndicator = document.getElementById('batteryIndicator');
+    const signalBars = document.querySelectorAll('.signal-indicator .signal-bar');
+
+    function updateClock() {
+      const now = new Date();
+      clockDisplay.textContent = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock(); setInterval(updateClock, 1000);
+
+    let batteryLevel = 85 + Math.floor(Math.random() * 13);
+    function updateBattery() {
+      batteryLevel = Math.max(15, batteryLevel - (Math.random() > 0.7 ? 1 : 0));
+      batteryText.textContent = batteryLevel + '%';
+      batteryFill.style.width = batteryLevel + '%';
+      batteryIndicator.classList.toggle('low', batteryLevel < 25);
+    }
+    updateBattery(); setInterval(updateBattery, 30000);
+
+    function updateSignal() {
+      const s = 3 + Math.floor(Math.random() * 2);
+      signalBars.forEach((b, i) => b.classList.toggle('active', i < s));
+    }
+    updateSignal(); setInterval(updateSignal, 5000);
+
+    /* ═══ SIDEBAR ═══ */
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const menuBtn = document.getElementById('menuBtn');
+    function openSidebar() { sidebar.classList.add('open'); sidebarOverlay.classList.add('open'); playSound('click'); }
+    function closeSidebar() { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('open'); }
+    menuBtn.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('mobilis_sound', soundEnabled ? 'on' : 'off');
+      soundToggle.classList.toggle('active', soundEnabled);
+      if (soundEnabled) playSound('click');
+    });
+    if (!soundEnabled) soundToggle.classList.remove('active');
+
+    /* ═══ SESSION TIMER ═══ */
+    const sessionBar = document.getElementById('sessionBar');
+    const sessionTimer = document.getElementById('sessionTimer');
+    let sessionStartTime = null, sessionInterval = null;
+    function startSessionTimer() {
+      sessionStartTime = Date.now();
+      sessionBar.classList.add('visible');
+      sessionInterval = setInterval(() => {
+        const el = Math.floor((Date.now() - sessionStartTime) / 1000);
+        sessionTimer.textContent = String(Math.floor(el/60)).padStart(2,'0') + ':' + String(el%60).padStart(2,'0');
+      }, 1000);
+    }
+    function stopSessionTimer() { clearInterval(sessionInterval); sessionBar.classList.remove('visible'); sessionStartTime = null; }
+
+    /* ═══ HISTORY ═══ */
+    let conversationHistory = JSON.parse(localStorage.getItem('mobilis_history') || '[]');
+    const historyList = document.getElementById('historyList');
+    function updateHistory() {
+      if (!conversationHistory.length) { historyList.innerHTML = '<div class="sidebar-empty">Aucune conversation enregistree</div>'; return; }
+      historyList.innerHTML = conversationHistory.slice(0,10).map((h,i) =>
+        `<div class="sidebar-history-item" onclick="loadHistory(${i})"><span class="hi-icon">💬</span><span class="hi-text">${h.title||'Conversation '+(i+1)}</span><span class="hi-date">${h.date}</span></div>`
+      ).join('');
+    }
+    updateHistory();
+    window.loadHistory = (idx) => {
+      const h = conversationHistory[idx];
+      if (h && h.messages) { state.transcriptions = [...h.messages]; updateTranscriptions(); closeSidebar(); showToast('Conversation chargee'); playSound('notification'); }
+    };
+    function saveToHistory() {
+      if (state.transcriptions.length < 2) return;
+      const title = state.transcriptions.find(t => t.role === 'user')?.text?.substring(0, 40) || 'Conversation';
+      conversationHistory.unshift({ title, date: new Date().toLocaleDateString('fr-FR'), messages: [...state.transcriptions] });
+      if (conversationHistory.length > 20) conversationHistory.pop();
+      localStorage.setItem('mobilis_history', JSON.stringify(conversationHistory));
+      updateHistory();
+    }
+
+    /* ═══ PWA ═══ */
+    let deferredPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    const installBtn = document.getElementById('installBtn');
+    if (!isStandalone) installBtn.classList.add('visible');
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBtn.classList.add('visible'); });
+    window.addEventListener('appinstalled', () => { installBtn.classList.remove('visible'); showToast('Application installee !'); playSound('notification'); });
+    installBtn.addEventListener('click', () => { if (isStandalone) { showToast('Deja installee'); return; } if (deferredPrompt) deferredPrompt.prompt(); else showToast('Utilisez le menu du navigateur'); playSound('click'); });
+
+    if ('serviceWorker' in navigator) {
+      const swCode = `const C='mobilis-ai-v7';const A=['/'];self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()));});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('/'))));});`;
+      navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
+    }
+
+    /* ═══ STATE ═══ */
+    const state = {
+      status: 'IDLE', session: null, mediaStream: null,
+      audioContextIn: null, audioContextOut: null, nextStartTime: 0,
+      activeSources: new Set(),
+      currentInputTranscription: '', currentOutputTranscription: '',
+      transcriptions: [], activePlans: [], activeOffers: [],
+      currentDevice: null,
+      apiKey: localStorage.getItem('mobilis_api_key')
+    };
+
+    const el = {
+      statusDot: document.getElementById('statusDot'),
+      statusLabel: document.getElementById('statusLabel'),
+      statusMessage: document.getElementById('statusMessage'),
+      logoCenter: document.getElementById('logoCenter'),
+      soundWaves: document.getElementById('soundWaves'),
+      agentGreeting: document.getElementById('agentGreeting'),
+      agentCapabilities: document.getElementById('agentCapabilities'),
+      transcriptionMessages: document.getElementById('transcriptionMessages'),
+      toolsDisplay: document.getElementById('toolsDisplay'),
+      controlBtn: document.getElementById('controlBtn'),
+      btnText: document.getElementById('btnText'),
+      apiKeyPrompt: document.getElementById('apiKeyPrompt'),
+      apiKeyInput: document.getElementById('apiKeyInput'),
+      toast: document.getElementById('toast'),
+      planList: document.getElementById('planList'),
+      deviceDisplay: document.getElementById('deviceDisplay'),
+      deviceTitle: document.getElementById('deviceTitle'),
+      deviceSpecs: document.getElementById('deviceSpecs'),
+      devicePricing: document.getElementById('devicePricing'),
+      deviceMeta: document.getElementById('deviceMeta'),
+      comparisonBar: document.getElementById('comparisonBar'),
+      comparisonGrid: document.getElementById('comparisonGrid')
+    };
+
+    /* ═══ TOAST ═══ */
+    let toastTimeout;
+    function showToast(msg, isError = false) {
+      clearTimeout(toastTimeout); el.toast.textContent = msg;
+      el.toast.className = 'toast' + (isError ? ' error' : '');
+      requestAnimationFrame(() => el.toast.classList.add('show'));
+      toastTimeout = setTimeout(() => el.toast.classList.remove('show'), 2500);
+    }
+
+    /* ═══ FORMAT ═══ */
+    function formatConversation() {
+      if (!state.transcriptions.length) return '';
+      const lines = ['=== Conseiller Mobilis ===', `Date : ${new Date().toLocaleString('fr-FR')}`, ''];
+      state.transcriptions.forEach(e => { lines.push(`${e.role === 'user' ? 'Client' : 'Conseiller Mobilis'} :`); lines.push(e.text); lines.push(''); });
+      return lines.join('\n');
+    }
+
+    window.copyAllConversation = async () => {
+      if (!state.transcriptions.length) { showToast('Aucune conversation', true); playSound('error'); return; }
+      const text = formatConversation();
+      try { await navigator.clipboard.writeText(text); showToast('Conversation copiee'); playSound('notification'); }
+      catch { const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('Conversation copiee'); }
+    };
+
+    window.deleteAllConversation = () => {
+      if (!state.transcriptions.length) { showToast('Aucune conversation', true); playSound('error'); return; }
+      saveToHistory();
+      state.transcriptions = []; state.currentInputTranscription = ''; state.currentOutputTranscription = '';
+      updateTranscriptions(); showToast('Conversation effacee et sauvegardee'); playSound('click');
+    };
+
+    window.changeApiKey = () => { closeSidebar(); el.apiKeyPrompt.style.display = 'flex'; el.apiKeyInput.value = ''; el.apiKeyInput.focus(); };
+
+    /* ═══ AUDIO ═══ */
+    function encode(bytes) { let b=''; for(let i=0;i<bytes.byteLength;i++) b+=String.fromCharCode(bytes[i]); return btoa(b); }
+    function decode(b64) { const s=atob(b64),b=new Uint8Array(s.length); for(let i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
+    async function decodeAudioData(data,ctx,sr,ch) { const d=new Int16Array(data.buffer),fc=d.length/ch,buf=ctx.createBuffer(ch,fc,sr); for(let c=0;c<ch;c++){const cd=buf.getChannelData(c);for(let i=0;i<fc;i++)cd[i]=d[i*ch+c]/32768.0;} return buf; }
+    function createPcmBlob(data) { const i16=new Int16Array(data.length); for(let i=0;i<data.length;i++) i16[i]=Math.max(-1,Math.min(1,data[i]))*32767; return {data:encode(new Uint8Array(i16.buffer)),mimeType:'audio/pcm;rate=16000'}; }
+
+    /* ═══ STATUS ═══ */
+    function updateStatus(s) {
+      state.status = s;
+      const labels = { IDLE:'Pret', CONNECTING:'Connexion...', LISTENING:'Ecoute en cours...', SPEAKING:'Le conseiller parle...', ERROR:'Erreur de connexion' };
+      const msgs = { IDLE:'', CONNECTING:'Connexion au conseiller Mobilis...', LISTENING:'Je vous ecoute... Comment puis-je vous aider ?', SPEAKING:'Le conseiller Mobilis parle...', ERROR:'Un probleme est survenu' };
+      el.statusLabel.textContent = labels[s] || s;
+      el.statusDot.className = 'status-dot' + (s !== 'IDLE' ? (s === 'ERROR' ? ' error' : ' active') : '');
+      el.statusMessage.className = 'status-message ' + s.toLowerCase();
+      el.statusMessage.textContent = msgs[s] || '';
+      el.logoCenter.classList.remove('active','speaking','listening');
+      el.soundWaves.classList.remove('active');
+      if (s === 'CONNECTING') el.logoCenter.classList.add('active');
+      if (s === 'LISTENING') { el.logoCenter.classList.add('active','listening'); el.soundWaves.classList.add('active'); }
+      if (s === 'SPEAKING') { el.logoCenter.classList.add('active','speaking'); el.soundWaves.classList.add('active'); }
+      const active = s !== 'IDLE' && s !== 'ERROR';
+      el.agentGreeting.style.display = active ? 'none' : 'block';
+      el.agentCapabilities.style.display = active ? 'none' : 'grid';
+    }
+
+    function updateTools() {
+      const h = [];
+      state.activePlans.forEach(p => h.push(`<div class="tool-card plan"><span>📋</span><span>${p.name}</span><button class="tool-close" onclick="removePlan('${p.id}')">&times;</button></div>`));
+      if (state.currentDevice) h.push(`<div class="tool-card device"><span>📲</span><span>${state.currentDevice.name}</span><button class="tool-close" onclick="removeDevice()">&times;</button></div>`);
+      state.activeOffers.forEach(o => h.push(`<div class="tool-card offer"><span>🎁</span><span>${o.name}</span><button class="tool-close" onclick="removeOffer('${o.id}')">&times;</button></div>`));
+      el.toolsDisplay.innerHTML = h.join('');
+    }
+
+    function updateTranscriptions() {
+      if (!state.transcriptions.length) {
+        el.transcriptionMessages.innerHTML = `<div class="transcription-empty">La conversation apparaitra ici...</div><div class="agent-info"><h3>Votre conseiller Mobilis peut vous aider pour :</h3><ul><li>Forfaits <b>Revolution</b> : Prepaid / Postpaid / Control (systeme Unite MU)</li><li><b>Pack MobiNet Plus</b> : Internet fixe 4G + modem WiFi (60Go/1500 DA)</li><li>Boost 30Go : 30 Go supplementaires pour 500 DA !</li><li>Pass Roaming : Hajj, Tunisie, France, Europe, Qatar, Turquie, Amerique</li><li>Comparaison d'appareils et smartphones</li><li>Portabilite MNP</li><li>Solutions pour particuliers et entreprises</li><li>Couverture 4G+ leader + 5G experimental</li><li>MobiliS@fe : controle parental</li><li>Recharge : Cridilis, Sellekni, BaridiMob</li></ul></div>`;
+        return;
+      }
+      el.transcriptionMessages.innerHTML = state.transcriptions.map(e =>
+        `<div class="transcription-entry ${e.role}"><div class="transcription-label">${e.role==='user'?'Client':'Conseiller'}</div><div class="transcription-bubble">${e.text}</div></div>`
+      ).join('');
+      el.transcriptionMessages.scrollTop = el.transcriptionMessages.scrollHeight;
+    }
+
+    function updatePlans() {
+      if (!state.activePlans.length) { el.planList.innerHTML = '<div class="no-plans">Les forfaits suggeres apparaitront ici</div>'; return; }
+      el.planList.innerHTML = state.activePlans.map(p =>
+        `<div class="plan-item${p.recommended?' recommended':''}"><span class="plan-name">${p.name}</span><span class="plan-price">${p.price}</span>${p.details?`<div style="font-size:0.7rem;color:var(--text-secondary);margin-top:4px;width:100%;font-family:'DM Sans',sans-serif;">${p.details}</div>`:''}<div class="plan-actions"><button class="plan-btn" onclick="removePlan('${p.id}')">&times;</button></div></div>`
+      ).join('');
+    }
+
+    window.removePlan = (id) => { state.activePlans=state.activePlans.filter(p=>p.id!==id); updatePlans(); updateTools(); playSound('click'); };
+    window.removeDevice = () => { state.currentDevice=null; el.deviceDisplay.classList.remove('visible'); updateTools(); playSound('click'); };
+    window.removeOffer = (id) => { state.activeOffers=state.activeOffers.filter(o=>o.id!==id); updateTools(); playSound('click'); };
+
+    function displayDevice(device) {
+      state.currentDevice = device;
+      el.deviceTitle.textContent = device.name;
+      el.deviceSpecs.innerHTML = `<h4>Specifications</h4><ul>${device.specs.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+      el.devicePricing.innerHTML = `<h4>Prix</h4><p style="font-size:0.82rem;color:var(--text-primary);font-family:'DM Sans',sans-serif;">${device.pricing}</p>`;
+      el.deviceMeta.innerHTML = (device.tags||[]).map(t=>`<span class="device-tag">${t}</span>`).join('');
+      el.deviceDisplay.classList.add('visible'); updateTools(); playSound('notification');
+    }
+
+    function displayComparison(data) {
+      el.comparisonGrid.innerHTML = data.map(i=>`<div class="comparison-item"><div class="value">${i.value}</div><div class="label">${i.label}</div></div>`).join('');
+      el.comparisonBar.classList.add('visible'); playSound('notification');
+    }
+
+    /* ═══ FUNCTION CALLS ═══ */
+    async function handleFunctionCall(fc) {
+      if (fc.name === 'searchPlans') {
+        const plans = {
+          'revolution prepaid': { name:'Revolution Prepaid', price:'Des 500 DA/mois (Unite MU)', recommended:true, details:'Unite unifiee : 1DA=5MU, 1SMS=10MU, 1Go=50MU. Report d\'unites + bonus 200MU renouvellement anticipe.' },
+          'revolution postpaid': { name:'Revolution Postpaid', price:'Facture mensuelle fixe', recommended:true, details:'Meme systeme MU. Extra Unit : 1DA = 2MU supplementaires.' },
+          'revolution control': { name:'Revolution Control', price:'Selon choix', recommended:true, details:'Controle total des depenses.' },
+          'mobinet plus': { name:'Pack MobiNet Plus - Internet fixe', price:'16000 DA (modem+SIM) + cadeau 300Go/12mois', recommended:true, details:'Forfaits : 1500DA/30j=60Go | 3500DA/3mois=200Go | 6500DA/6mois=400Go. YouTube illimite. Boost 30Go 500DA.' },
+          'internet fixe': { name:'Pack MobiNet Plus', price:'1500 DA/mois (60Go)', recommended:true, details:'Sans engagement. Cadeau de bienvenue 300Go.' },
+          'prepaid': { name:'Revolution Prepaid', price:'Des 500 DA/mois', recommended:true, details:'Systeme MU flexible. Report de solde et offres renouvellement.' },
+          'postpaid': { name:'Revolution Postpaid', price:'Abonnement mensuel fixe', recommended:true, details:'Une seule facture mensuelle, sans surprise.' },
+        };
+        const key = (fc.args.planType||'').toLowerCase();
+        let plan = plans[key];
+        if (!plan) { for (const [k,v] of Object.entries(plans)) { if (key.includes(k)||k.includes(key)) { plan=v; break; } } }
+        if (!plan) plan = { name:`Forfait : ${fc.args.planType}`, price:'Details sur mobilis.dz ou appelez le 1234', recommended:false, details:'Contactez le service client.' };
+        const planObj = { id:Math.random().toString(36).substr(2,9), ...plan };
+        state.activePlans.push(planObj); updatePlans(); updateTools();
+        return { status:'success', plan:planObj };
+      }
+      if (fc.name === 'searchDevices') {
+        const devices = {
+          'iphone': { name:'iPhone 16 Pro Max', specs:['Ecran 6.9" Super Retina XDR','Puce A18 Pro','Camera 48MP','Batterie journee complete','256 Go stockage'], price:'Des 280000 DA ou en paiement', tags:['Apple','Nouveau','Paiement disponible'] },
+          'samsung': { name:'Samsung Galaxy S25 Ultra', specs:['Ecran 6.9" Dynamic AMOLED','Snapdragon 8 Elite','Camera 200MP','S Pen integre','512 Go stockage'], price:'Des 260000 DA ou en paiement', tags:['Samsung','Flagship','Paiement disponible'] },
+          'huawei': { name:'Huawei Pura 70 Pro', specs:['Ecran 6.8" LTPO OLED','Camera XMAGE 50MP','Batterie 5050 mAh','Charge rapide 100W','512 Go stockage'], price:'Des 195000 DA ou en paiement', tags:['Huawei','Photo','Paiement disponible'] },
+          'xiaomi': { name:'Xiaomi 15 Pro', specs:['Ecran 6.73" LTPO AMOLED','Snapdragon 8 Elite','Camera Leica 50MP','Batterie 6100 mAh','Charge rapide 90W'], price:'Des 145000 DA ou en paiement', tags:['Xiaomi','Leica','Paiement disponible'] },
+        };
+        const key = (fc.args.brand||'iphone').toLowerCase();
+        let device = devices[key];
+        if (!device) { for (const [k,v] of Object.entries(devices)) { if (key.includes(k)||k.includes(key)) { device=v; break; } } }
+        if (!device) device = { name:`${key}`, specs:['Specifications a confirmer'], price:'A confirmer', tags:['Mobile'] };
+        displayDevice(device);
+        return { status:'success', device };
+      }
+      if (fc.name === 'comparePlans') {
+        const comparison = [
+          { label:'Forfait 1', value:fc.args.plan1||'—' },
+          { label:'Forfait 2', value:fc.args.plan2||'—' },
+          { label:'Difference principale', value:'Selon forfait' },
+          { label:'Recommandation', value:'Selon vos besoins' }
+        ];
+        displayComparison(comparison);
+        return { status:'success', comparison };
+      }
+      if (fc.name === 'checkCoverage') return { status:'success', location:fc.args.location, coverage:'Excellente couverture', network:'4G+ / 5G experimental' };
+      if (fc.name === 'getOfferDetails') {
+        const offers = {
+          'revolution': { name:'Revolution - Nouvelle generation', details:'Systeme Mobilis Unite (MU) : solde unifie pour appels, SMS et Internet.', expiry:'Permanent' },
+          'mobinet plus': { name:'Pack MobiNet Plus', details:'Modem WiFi + SIM 16000DA. Cadeau 300Go/12mois.', expiry:'Permanent' },
+          'roaming hajj': { name:'Pass Roaming Hajj 2026', details:'Pass roaming speciaux pelerins en Arabie Saoudite.', expiry:'2026' },
+          'boost': { name:'Boost 30Go', details:'30 Go supplementaires pour 500 DA.', expiry:'Permanent' },
+          'mobisafe': { name:'MobiliS@fe', details:'Protection enfants sur Internet.', expiry:'Permanent' },
+        };
+        const key = (fc.args.offerName||'').toLowerCase();
+        let offer = offers[key];
+        if (!offer) { for (const [k,v] of Object.entries(offers)) { if (key.includes(k)||k.includes(key)) { offer=v; break; } } }
+        if (!offer) offer = { name:fc.args.offerName, details:'Contactez le 1234 pour les details', expiry:'A confirmer' };
+        const offerObj = { id:Math.random().toString(36).substr(2,9), ...offer };
+        state.activeOffers.push(offerObj); updateTools();
+        return { status:'success', offer };
+      }
+      return { error:'Fonction inconnue' };
+    }
+
+    /* ═══ SESSION ═══ */
+    async function startSession() {
+      if (!state.apiKey) { el.apiKeyPrompt.style.display = 'flex'; return; }
+      try {
+        updateStatus('CONNECTING'); playSound('connect');
+        state.audioContextIn = new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
+        state.audioContextOut = new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
+        state.nextStartTime = 0;
+        const ai = new GoogleGenAI({ apiKey: state.apiKey });
+        state.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.session = await ai.live.connect({
+          model: 'gemini-2.5-flash-native-audio-preview-09-2025',
+          callbacks: {
+            onopen: () => {
+              updateStatus('LISTENING'); startSessionTimer();
+              const src = state.audioContextIn.createMediaStreamSource(state.mediaStream);
+              const sp = state.audioContextIn.createScriptProcessor(4096,1,1);
+              sp.onaudioprocess = (e) => { state.session?.sendRealtimeInput({ media: createPcmBlob(e.inputBuffer.getChannelData(0)) }); };
+              src.connect(sp); sp.connect(state.audioContextIn.destination);
+            },
+            onmessage: async (msg) => {
+              if (msg.toolCall) for (const fc of msg.toolCall.functionCalls) { const r = await handleFunctionCall(fc); state.session?.sendToolResponse({ functionResponses:{ id:fc.id, name:fc.name, response:{result:r} } }); }
+              if (msg.serverContent?.outputTranscription) state.currentOutputTranscription += msg.serverContent.outputTranscription.text;
+              if (msg.serverContent?.inputTranscription) state.currentInputTranscription += msg.serverContent.inputTranscription.text;
+              if (msg.serverContent?.turnComplete) {
+                const u=state.currentInputTranscription.trim(), a=state.currentOutputTranscription.trim();
+                if (u) { state.transcriptions.push({id:Math.random().toString(36).substr(2,9),role:'user',text:u,timestamp:Date.now()}); playSound('message'); }
+                if (a) state.transcriptions.push({id:Math.random().toString(36).substr(2,9),role:'agent',text:a,timestamp:Date.now()});
+                updateTranscriptions(); state.currentInputTranscription=''; state.currentOutputTranscription=''; updateStatus('LISTENING');
+              }
+              const b64 = msg.serverContent?.modelTurn?.parts[0]?.inlineData?.data;
+              if (b64) {
+                updateStatus('SPEAKING');
+                const ctx=state.audioContextOut; state.nextStartTime=Math.max(state.nextStartTime,ctx.currentTime);
+                const buf=await decodeAudioData(decode(b64),ctx,24000,1);
+                const s=ctx.createBufferSource(); s.buffer=buf; s.connect(ctx.destination);
+                s.addEventListener('ended',()=>state.activeSources.delete(s));
+                s.start(state.nextStartTime); state.nextStartTime+=buf.duration; state.activeSources.add(s);
+              }
+              if (msg.serverContent?.interrupted) { state.activeSources.forEach(s=>s.stop()); state.activeSources.clear(); state.nextStartTime=0; updateStatus('LISTENING'); }
+            },
+            onerror: (e) => { console.error(e); updateStatus('ERROR'); playSound('error'); stopSession(); },
+            onclose: () => stopSession()
+          },
+          config: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
+            systemInstruction: `Tu es le conseiller de ventes intelligent de Mobilis en Algerie. Le slogan de Mobilis est "Ensemble, construisons le futur". Tu es expert en tous les produits et services Mobilis Algerie. Tu parles en francais avec un ton amical et professionnel.
+
+=== FORFAITS REVOLUTION (mobilis.dz) ===
+
+REVOLUTION PREPAID :
+Systeme "Mobilis Unite (MU)" : solde unifie pour appels, SMS et Internet.
+- 1 minute = 5 unites
+- 1 SMS = 10 unites
+- 1 Go = 50 unites
+- Report d'unites non utilisees (des 1500 DA, renouvellement a temps)
+- Bonus 200 unites si renouvellement 1200 DA avant le 20 du mois
+- Bonus 200 unites si renouvellement 2000 DA avant expiration
+
+REVOLUTION POSTPAID :
+Meme systeme MU, facture mensuelle fixe sans surprise.
+- Extra Unite : 1 DA = 2 unites supplementaires
+
+REVOLUTION CONTROL :
+Controle total des depenses.
+
+PACK MOBINET PLUS (Internet fixe) :
+- Modem WiFi Mobile + SIM : 16000 DA
+- Cadeau bienvenue : 300 Go valables 12 mois
+- 1500 DA/30j : 60 Go + YouTube illimite apres epuisement
+- 3500 DA/3 mois : 200 Go + YouTube illimite
+- 6500 DA/6 mois : 400 Go + YouTube illimite
+- Boost 30Go : 500 DA pour 30 Go supplementaires
+- Partage : jusqu'a 32 utilisateurs simultanes
+
+SERVICES SUPPLEMENTAIRES :
+Naghmati, Mobilistore, Racidi, Kellemni, Cridilis, Sellekni, BaridiMob, MobiliS@fe (controle parental), MobiSpace
+
+INTERNATIONAL & ROAMING :
+Pass roaming : Arabie Saoudite (Hajj), Tunisie, Qatar, Amerique, Europe, France, Turquie
+
+RESEAU :
+- Couverture 4G+ leader en Algerie (Ookla)
+- 5G experimental dans plusieurs villes
+
+OUTILS DISPONIBLES : searchPlans, searchDevices, comparePlans, checkCoverage, getOfferDetails
+
+REGLES DE REPONSE :
+- Commence toujours par une salutation amicale et demande les besoins du client
+- Propose les forfaits et appareils adaptes aux besoins et au budget
+- Les prix en dinars algeriens (DA)
+- Compare les options de maniere transparente en soulignant les points forts Mobilis
+- Reponses courtes mais completes et utiles
+- Si tu ne sais pas, suggere le service client (1234) ou une agence Mobilis`,
+            tools: [{
+              functionDeclarations: [
+                { name:'searchPlans', description:'Rechercher des forfaits Mobilis adaptes.', parameters:{type:'OBJECT',properties:{planType:{type:'STRING'},budget:{type:'STRING'},usage:{type:'STRING'}},required:['planType']} },
+                { name:'searchDevices', description:'Rechercher des appareils et smartphones.', parameters:{type:'OBJECT',properties:{brand:{type:'STRING'},category:{type:'STRING'},budget:{type:'STRING'}},required:['category']} },
+                { name:'comparePlans', description:'Comparer deux forfaits ou plus.', parameters:{type:'OBJECT',properties:{plan1:{type:'STRING'},plan2:{type:'STRING'}},required:['plan1','plan2']} },
+                { name:'checkCoverage', description:'Verifier la couverture reseau.', parameters:{type:'OBJECT',properties:{location:{type:'STRING'}},required:['location']} },
+                { name:'getOfferDetails', description:'Afficher les details des offres actuelles.', parameters:{type:'OBJECT',properties:{offerName:{type:'STRING'}},required:['offerName']} }
+              ]
+            }],
+            inputAudioTranscription: {}, outputAudioTranscription: {}
+          }
+        });
+      } catch (err) { console.error(err); updateStatus('ERROR'); playSound('error'); showToast('Erreur : microphone ou API indisponible', true); }
+    }
+
+    async function stopSession() {
+      saveToHistory();
+      if (state.session) { state.session.close(); state.session = null; }
+      if (state.mediaStream) { state.mediaStream.getTracks().forEach(t=>t.stop()); state.mediaStream = null; }
+      if (state.audioContextIn) { await state.audioContextIn.close(); state.audioContextIn = null; }
+      if (state.audioContextOut) { await state.audioContextOut.close(); state.audioContextOut = null; }
+      state.activeSources.forEach(s=>s.stop()); state.activeSources.clear();
+      stopSessionTimer(); playSound('disconnect'); updateStatus('IDLE');
+    }
+
+    el.controlBtn.addEventListener('click', async () => {
+      playSound('click');
+      if (state.status === 'IDLE' || state.status === 'ERROR') {
+        el.controlBtn.disabled = true; await startSession(); el.controlBtn.disabled = false;
+        if (state.status !== 'IDLE' && state.status !== 'ERROR') {
+          el.controlBtn.className = 'control-btn stop'; el.btnText.textContent = 'Arreter la conversation';
+          el.controlBtn.querySelector('svg').outerHTML = `<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>`;
+        }
+      } else {
+        await stopSession();
+        el.controlBtn.className = 'control-btn start'; el.btnText.textContent = 'Demarrer la conversation';
+        el.controlBtn.querySelector('svg').outerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>`;
+      }
+    });
+
+    window.saveApiKey = () => {
+      const k = el.apiKeyInput.value.trim();
+      if (k) { state.apiKey = k; localStorage.setItem('mobilis_api_key', k); el.apiKeyPrompt.style.display = 'none'; playSound('notification'); startSession(); }
+    };
+
+    updateStatus('IDLE'); updateTools(); updateTranscriptions();
+  
+    // FIX: Modal and API key handling for Conseiller Mobilis IA
+    window.openModal = window.openModal || function(id) {
+        console.log('Opening modal:', id);
+        const modal = document.getElementById(id) || document.querySelector('.modal-' + id) || document.querySelector('[data-modal="' + id + '"]');
+        if (modal) {
+            modal.style.display = 'flex';
+            modal.classList.add('active');
+            log('Modal ouvert: ' + id);
+        } else {
+            log('ERREUR: Modal ' + id + ' introuvable');
+            if (id === 'settings' || id === 'parametres') {
+                createSettingsModal();
+            }
+        }
+    };
+    
+    window.closeModal = window.closeModal || function(id) {
+        const modal = document.getElementById(id) || document.querySelector('.modal-' + id);
+        if (modal) {
+            modal.style.display = 'none';
+            modal.classList.remove('active');
+        }
+    };
+    
+    function createSettingsModal() {
+        if (document.getElementById('settingsModal')) return;
+        const modalHTML = `
+        <div id="settingsModal" class="modal active" style="display:flex;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:10000;align-items:center;justify-content:center;">
+            <div style="background:#0a0f1e;border:1px solid #06b6d4;border-radius:12px;padding:2rem;max-width:500px;width:90%;">
+                <h2 style="color:#06b6d4;margin-bottom:1rem;">Paramètres - Conseiller Mobilis</h2>
+                <label style="color:#94a3b8;display:block;margin-bottom:0.5rem;">Clé API Gemini</label>
+                <input type="password" id="apiKeyInput" placeholder="AIza..." style="width:100%;padding:0.8rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#fff;margin-bottom:1rem;">
+                <div style="display:flex;gap:1rem;">
+                    <button onclick="saveApiKey()" style="flex:1;padding:0.8rem;background:linear-gradient(135deg,#06b6d4,#0891b2);border:none;border-radius:8px;color:#fff;cursor:pointer;">Sauvegarder</button>
+                    <button onclick="closeModal('settingsModal')" style="flex:1;padding:0.8rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#fff;cursor:pointer;">Annuler</button>
+                </div>
+                <p style="color:#64748b;font-size:0.75rem;margin-top:1rem;">Clé gratuite sur <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#06b6d4;">aistudio.google.com</a></p>
+            </div>
+        </div>`;
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+        const savedKey = localStorage.getItem('gemini_api_key');
+        if (savedKey) document.getElementById('apiKeyInput').value = savedKey;
+    }
+    
+    window.saveApiKey = function() {
+        const key = document.getElementById('apiKeyInput').value.trim();
+        if (!key) {
+            alert('Entrez une clé API valide');
+            return;
+        }
+        localStorage.setItem('gemini_api_key', key);
+        if (typeof state !== 'undefined') state.apiKey = key;
+        log('Clé API sauvegardée ✓');
+        closeModal('settingsModal');
+        if (typeof updateStatus === 'function') updateStatus('Clé API configurée');
+        if (typeof showToast === 'function') showToast('Clé API sauvegardée avec succès', 'success');
+    };
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const paramsBtns = document.querySelectorAll('[data-action="parametres"], .btn-parametres, #btnParametres, button[onclick*="settings"], button[onclick*="parametres"]');
+        paramsBtns.forEach(btn => {
+            btn.onclick = () => openModal('settings');
+        });
+        log('Conseiller Mobilis IA - Bouton Paramètres réparé ✓');
+        
+        const savedKey = localStorage.getItem('gemini_api_key');
+        if (savedKey && typeof state !== 'undefined') {
+            state.apiKey = savedKey;
+            log('Clé API chargée ✓');
+        }
+    });
+    
+    function log(msg) {
+        const logEl = document.getElementById('log-panel');
+        if (logEl) {
+            logEl.innerHTML += '[' + new Date().toLocaleTimeString() + '] ' + msg + '\n';
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+        console.log(msg);
+    }
+
+</script>
+<div id="log-panel" style="position:fixed;bottom:10px;left:10px;right:10px;max-height:80px;overflow-y:auto;background:rgba(0,0,0,0.9);border:1px solid rgba(6,182,212,0.3);border-radius:8px;padding:0.5rem;font-family:monospace;font-size:0.65rem;color:#06b6d4;z-index:9999;"></div></body>
+</html>
